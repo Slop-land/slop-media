@@ -99,7 +99,17 @@ h2{font-size:calc(var(--k)*clamp(25px,2.2vw,32px));line-height:1.15}
 h1{font-size:calc(var(--k)*clamp(29px,3.2vw,46px));line-height:1.1}h2{font-size:calc(var(--k)*clamp(29px,2.5vw,36px))}
 .film nav{font-size:18px;letter-spacing:.02em}.talks span{max-width:15.5em}
 @media(max-aspect-ratio:1/1){.film nav{font-size:clamp(13px,3.7vw,19px)}}
-@media(min-width:821px){#about .frame{padding-block:clamp(40px,9vh,110px)}#about .frame{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:clamp(32px,5vw,84px);grid-template-rows:auto auto;align-content:center;justify-items:start}#about .frame::before{content:"";grid-column:1;grid-row:1/3;width:100%;aspect-ratio:724/660;max-height:66svh;align-self:center;border-radius:10px;position:relative;z-index:2;background:url(dust.webp) 0 0/280px,url(about-theater.jpg) 47% 50%/cover}#about h1{grid-column:2;margin-bottom:.55em;align-self:end}#about .bio{grid-column:2;display:block;max-width:calc(var(--k)*620px)}#about .bio p{font-size:calc(var(--k)*clamp(16px,1.25vw,20px));line-height:1.55}#about .bio p+p{margin-top:1.05em}}</style></head><body>
+@media(min-width:821px){#about .frame{padding-block:clamp(40px,9vh,110px)}#about .frame{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:clamp(32px,5vw,84px);grid-template-rows:auto auto;align-content:center;justify-items:start}#about .frame::before{content:"";grid-column:1;grid-row:1/3;width:100%;aspect-ratio:724/660;max-height:66svh;align-self:center;border-radius:10px;position:relative;z-index:2;background:url(dust.webp) 0 0/280px,url(about-theater.jpg) 47% 50%/cover}#about h1{grid-column:2;margin-bottom:.55em;align-self:end}#about .bio{grid-column:2;display:block;max-width:calc(var(--k)*620px)}#about .bio p{font-size:calc(var(--k)*clamp(16px,1.25vw,20px));line-height:1.55}#about .bio p+p{margin-top:1.05em}}
+/* interviews play here, over the page. YouTube only loads once a tile is pressed */
+#show{width:min(94vw,1180px,142svh);max-width:none;max-height:none;margin:auto;padding:0;border:0;background:none;color:var(--paper);overflow:visible;touch-action:none}
+#show::backdrop{background:#0e0d0ceb}
+#show[open]{animation:rise .28s ease-out}@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){#show[open]{animation:none}}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:8px}
+.bar b{font-size:clamp(18px,1.6vw,22px);font-weight:600;letter-spacing:-.03em}
+.bar button{width:48px;height:48px;margin-right:-13px;flex:none;display:grid;place-items:center;opacity:.8}.bar button:hover{opacity:1}
+#show iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000}
+</style></head><body>
 <section class="film" id="film">
  <nav><a href="#about">About</a><span class="word">SLOPLAND</span><a href="#contact">Contact</a></nav>
  <canvas class="frost" id="b" width="64" height="36" aria-hidden="true"></canvas>
@@ -124,7 +134,12 @@ h1{font-size:calc(var(--k)*clamp(29px,3.2vw,46px));line-height:1.1}h2{font-size:
  </ul>
  <div class="hire"><div><h2>Contact</h2><p>For new projects, press and general inquiries.</p></div><a href="mailto:contact@slop.media">contact@slop.media</a></div></div>
 </div></section>
+<dialog id="show" aria-labelledby="who"><div class="bar"><b id="who"></b><button id="shut" aria-label="Close video"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l16 16M19 3L3 19"/></svg></button></div></dialog>
 <script>
+/* first in line, so that while a video is open the page behind it stays put */
+const box=document.getElementById('show');
+for(const n of ['wheel','touchstart','touchmove','touchend','touchcancel','keydown'])addEventListener(n,e=>{if(box.open){e.stopImmediatePropagation();if(n==='wheel'&&!e.ctrlKey)e.preventDefault()}},{passive:false});
+
 /* frosted backdrop: a tiny copy of the current frame, blurred by CSS. Each frame is blended in softly so fast cuts glow instead of flashing. */
 const b=document.getElementById('b'),bx=b.getContext('2d');
 const still=new Image();still.onload=()=>{if(!frosted)bx.drawImage(still,0,0,64,36)};still.src='poster.jpg';
@@ -189,4 +204,13 @@ addEventListener('wheel',e=>{if(e.ctrlKey||!e.deltaY)return;const now=performanc
  if(d<0&&long()&&scrollY>end()+1&&scrollY+e.deltaY<end()){e.preventDefault();scrollTo(0,end());deaf=true;return}
  if(paged(d)){e.preventDefault();deaf=true;go1(d)}},{passive:false});
 addEventListener('keydown',e=>{const d={ArrowDown:1,PageDown:1,' ':e.shiftKey?-1:1,ArrowUp:-1,PageUp:-1}[e.key];if(!d||e.metaKey||e.ctrlKey||e.altKey||(e.key===' '&&e.target.closest('button,a')))return;if(paged(d)){e.preventDefault();go1(d)}});
+/* interviews: press a tile and the video plays over the page. Cmd/ctrl-click still opens YouTube in a new tab */
+document.querySelectorAll('.talks a').forEach(a=>a.addEventListener('click',e=>{if(!box.showModal||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();
+ const i=document.createElement('iframe'),name=a.querySelector('b').textContent;document.getElementById('who').textContent=name;i.title=name+': '+a.querySelector('span').textContent;
+ i.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';i.allowFullscreen=true;i.referrerPolicy='strict-origin-when-cross-origin';
+ i.src='https://www.youtube-nocookie.com/embed/'+new URL(a.href).searchParams.get('v')+'?autoplay=1&playsinline=1&rel=0';
+ box.append(i);root.style.scrollbarGutter='stable';root.style.overflow='hidden';box.showModal()}));
+document.getElementById('shut').addEventListener('click',()=>box.close());
+box.addEventListener('click',e=>{if(e.target===box)box.close()});
+box.addEventListener('close',()=>{box.querySelector('iframe')?.remove();root.style.overflow=root.style.scrollbarGutter=''});
 </script></body></html>
