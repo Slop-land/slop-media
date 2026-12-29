@@ -81,6 +81,8 @@ h2{font-size:calc(var(--k)*clamp(25px,2.2vw,32px));line-height:1.15}
 @media(hover:hover){.talks a:hover{background:#33312e}.hire a:hover{text-decoration-thickness:2px}}
 .more{position:absolute;left:50%;bottom:0;margin-left:-32px;width:64px;height:calc(2*clamp(10px,1.6vw,24px) + 4px);min-height:26px;display:grid;place-items:center;z-index:2}
 .long .more{display:none}
+@media(min-width:1100px){.info{max-width:1140px}.talks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1099px){.talks{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:820px){
  .film nav{left:0;justify-content:space-between;padding:10px 20px}
  .play{right:8px;bottom:auto;top:calc(50% + 28.13vw + 2px)}
@@ -124,13 +126,14 @@ h1{font-size:calc(var(--k)*clamp(29px,3.2vw,46px));line-height:1.1}h2{font-size:
   <p>Along the way he started making satirical AI videos for fun. They found a very large audience, so he left to start Slopland, an AI‑native studio. It uses generative AI to make films, commercials, series and social videos in any style from the last hundred years, or one nobody has seen yet.</p>
   <p>Slopland works with companies and people you know and love. The list is confidential, but it’s a good one.</p>
  </div></div>
- <a class="more" id="more" href="#contact" aria-label="Go to interviews and contact"><svg width="26" height="14" viewBox="0 0 30 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l13 12L28 2"/></svg></a>
+ <a class="more" id="more" href="#contact" aria-label="Go to press and contact"><svg width="26" height="14" viewBox="0 0 30 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l13 12L28 2"/></svg></a>
 </section>
-<section class="page" id="contact" aria-label="Interviews and contact"><div class="frame">
- <div class="info"><h2>Interviews</h2>
+<section class="page" id="contact" aria-label="Press and contact"><div class="frame">
+ <div class="info"><h2>Press</h2>
  <ul class="talks">
   <li><a href="https://www.youtube.com/watch?v=tdf44WR6Oy4"><div><b>The Free Press</b><span>Inside Spencer Pratt’s Viral Video Machine</span></div><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="none" stroke="currentColor" stroke-width="3"/><path d="M18.5 14.5v17l14-8.5z" fill="currentColor"/></svg></a></li>
   <li><a href="https://www.youtube.com/watch?v=JsmyWs06zm4"><div><b>The Hill</b><span>The filmmaker behind the viral Spencer Pratt AI ads</span></div><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="none" stroke="currentColor" stroke-width="3"/><path d="M18.5 14.5v17l14-8.5z" fill="currentColor"/></svg></a></li>
+  <li><a href="https://www.wsj.com/arts-culture/television/seinfeld-ai-deepfakes-jensen-huang-a9aadf2f" target="_blank" rel="noopener"><div><b>The Wall Street Journal</b><span>How ‘Seinfeld’ Deepfakes Capture the Zeitgeist</span></div><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17 29l12-12M19.5 17H29v9.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
  </ul>
  <div class="hire"><div><h2>Contact</h2><p>For new projects, press and general inquiries.</p></div><a href="mailto:contact@slop.media">contact@slop.media</a></div></div>
 </div></section>
@@ -205,7 +208,7 @@ addEventListener('wheel',e=>{if(e.ctrlKey||!e.deltaY)return;const now=performanc
  if(paged(d)){e.preventDefault();deaf=true;go1(d)}},{passive:false});
 addEventListener('keydown',e=>{const d={ArrowDown:1,PageDown:1,' ':e.shiftKey?-1:1,ArrowUp:-1,PageUp:-1}[e.key];if(!d||e.metaKey||e.ctrlKey||e.altKey||(e.key===' '&&e.target.closest('button,a')))return;if(paged(d)){e.preventDefault();go1(d)}});
 /* interviews: press a tile and the video plays over the page. Cmd/ctrl-click still opens YouTube in a new tab */
-document.querySelectorAll('.talks a').forEach(a=>a.addEventListener('click',e=>{if(!box.showModal||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();
+document.querySelectorAll('.talks a[href*="youtube.com"]').forEach(a=>a.addEventListener('click',e=>{if(!box.showModal||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();
  const i=document.createElement('iframe'),name=a.querySelector('b').textContent;document.getElementById('who').textContent=name;i.title=name+': '+a.querySelector('span').textContent;
  i.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';i.allowFullscreen=true;i.referrerPolicy='strict-origin-when-cross-origin';
  i.src='https://www.youtube-nocookie.com/embed/'+new URL(a.href).searchParams.get('v')+'?autoplay=1&playsinline=1&rel=0';
