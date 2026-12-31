@@ -1,4 +1,5 @@
 {
+  "rewrites": [{ "source": "/linkedin", "destination": "/index.html" }],
   "headers": [
     { "source": "/film-v24.mp4", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
     { "source": "/(.*).woff2", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }

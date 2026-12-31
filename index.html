@@ -216,4 +216,21 @@ document.querySelectorAll('.talks a[href*="youtube.com"]').forEach(a=>a.addEvent
 document.getElementById('shut').addEventListener('click',()=>box.close());
 box.addEventListener('click',e=>{if(e.target===box)box.close()});
 box.addEventListener('close',()=>{box.querySelector('iframe')?.remove();root.style.overflow=root.style.scrollbarGutter=''});
+</script>
+<!-- Vercel Web Analytics: no cookies. Page views count on any plan; the named events below need Vercel Pro -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>
+(()=>{const sent=new Set(),say=(name,data)=>va('event',data?{name,data}:{name}),once=name=>{if(!sent.has(name)){sent.add(name);say(name)}};
+/* the film starts by itself, so count seconds actually played in a visible tab, not plays */
+const film=document.getElementById('v');let seen=0,was=0;
+film.addEventListener('timeupdate',()=>{const t=film.currentTime,d=t-was;was=t;if(d<=0||d>2||document.hidden)return;seen+=d;const all=film.duration;
+ if(seen>=10)once('Film: 10 seconds');if(seen>=all/2)once('Film: halfway');if(seen>=all*.98)once('Film: finished')});
+film.addEventListener('volumechange',()=>{if(!film.muted)once('Film: sound on')});
+/* a section counts once it has held the middle of the screen for a second, so gliding past it doesn't */
+const names={about:'Reached About',contact:'Reached Press and Contact'},wait={};
+const eye=new IntersectionObserver(es=>es.forEach(e=>{const id=e.target.id;clearTimeout(wait[id]);if(e.isIntersecting)wait[id]=setTimeout(()=>once(names[id]),1000)}),{rootMargin:'-50% 0px -50% 0px'});
+for(const id in names)eye.observe(document.getElementById(id));
+document.querySelectorAll('.talks a').forEach(a=>a.addEventListener('click',()=>say('Press click',{outlet:a.querySelector('b').textContent})));
+document.querySelector('.hire a').addEventListener('click',()=>say('Email click'))})();
 </script></body></html>
